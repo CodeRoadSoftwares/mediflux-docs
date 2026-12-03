@@ -356,7 +356,7 @@ export const FAQ_RECORDS: FaqRecord[] = [
     categoryId: "account-users",
     categoryName: "Account & Users",
     tags: ["account", "store", "settings", "store details", "address", "phone", "gstin", "dl number", "profile"],
-    fullGuideHref: "/docs/settings/overview",
+    fullGuideHref: "/docs/settings",
     fullGuideTitle: "Store Settings Guide",
     lead: "Go to Settings → Account to view and update your store details.",
     steps: [
