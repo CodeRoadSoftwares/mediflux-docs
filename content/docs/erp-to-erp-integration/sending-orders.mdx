@@ -1,0 +1,143 @@
+---
+title: Reoder Management
+description: Create reorders for linked platform suppliers and track them as they travel to the supplier's store, get billed, and sync back as purchase orders.
+icon: Send
+---
+
+ERP to ERP integration works both ways. Just as a linked supplier's sale arrives in your Purchases, a reorder you create for a linked supplier travels to *their* store and appears in their **Sales → Orders**. They bill it, and the bill comes back to you as a purchase order. You never type it in.
+
+Reorders themselves live in **Purchases → Reorder Management**. This page covers what's different when the target supplier is a linked platform supplier. For the reverse direction, see [Supplier Orders](/docs/erp-to-erp-integration/supplier-orders).
+
+---
+
+## Create a Reorder for a Platform Supplier
+
+Create the reorder the way you normally would in **Purchases → Reorder Management**, either manually or by letting MediFlux suggest one from your reorder strategy:
+
+| Strategy | Reorders when |
+| --- | --- |
+| **Min Level** | Stock falls below the minimum level you set for the item |
+| **Sales Based** | Based on your recent sales history for the item |
+| **Zero Negative** | Stock hits zero or goes negative |
+| **Shortage Based** | Items on your shortage list. See [Shortages](/docs/erp-to-erp-integration/shortages) for how to record them |
+
+The reorder's strategy is shown under its number in the list (e.g. `RO-2026-005`, *Min Level*).
+
+<Callout type="info" title="Using the Shortage Based strategy?">
+  Shortage Based reorders are built from your shortage list: the drugs you've recorded as unavailable. Press <kbd>F9</kbd> anywhere in MediFlux to record one, or see [Shortages](/docs/erp-to-erp-integration/shortages) for the full flow.
+</Callout>
+
+{/* Screenshot NEEDED: reorder creation screen / how a platform supplier is picked as target supplier */}
+<Figure
+  src="/images/erp-to-erp/create-reorder-platform-supplier.png"
+  title="Creating a reorder for a platform supplier"
+  description="Pick a linked platform supplier as the target supplier for the reorder."
+/>
+
+<Callout type="info">
+  Nothing changes in how you create the reorder. Linking only changes what happens *after*: a reorder for a platform supplier is sent to their store, while a local supplier's reorder stays in yours.
+</Callout>
+
+## Track the Reorder
+
+Your reorders are listed in **Purchases → Reorder Management**, newest first.
+
+{/* Screenshot: reorder list showing RO-2026-005 Pending with Awaiting PO, RO-2026-002 Completed with PO #2026/273 (ACCEPTED) */}
+<Figure
+  src="/images/erp-to-erp/reorder-list.png"
+  title="Reorder Management list"
+  description="Each reorder shows its strategy, target supplier, quantities, status, and linked purchase order."
+/>
+
+| Column | What it tells you |
+| --- | --- |
+| **Reorder # & Date** | The reorder number (e.g. `RO-2026-005`) and the strategy that generated it |
+| **Target Supplier** | Who the order is for. Linked suppliers show a **Platform** badge |
+| **Items & Qty** | Product count, with units *requested*, *sent*, and *pending* |
+| **Status** | **Pending** until fulfilled, then **Completed** |
+| **Purchase Order** | **Awaiting PO** while the supplier hasn't billed it yet, then the linked PO number with its status, e.g. **PO #2026/273 (Accepted)** |
+
+From the row's **actions menu** (`⋮`) you can:
+
+| Action | What it does |
+| --- | --- |
+| **View Details** | See every item in the reorder |
+| **View Invoice (PDF)** | Download the reorder invoice |
+| **Mark Completed** | Close the reorder once the stock is received *(platform suppliers)* |
+| **Convert to Purchase** | Turn the reorder into a purchase bill yourself *(local suppliers)* |
+| **Cancel Reorder** | Cancel the reorder |
+| **Delete Record** | Remove the reorder record |
+
+## Platform vs Local Suppliers
+
+This is where linking changes your day-to-day:
+
+<Tabs items={["Platform Supplier", "Local Supplier"]}>
+  <Tab value="Platform Supplier">
+    The reorder is **sent to the supplier's store** and appears in their **Sales → Orders**. The **Items & Qty** column tracks how many units have been sent (e.g. *15 req · 15 sent*), and the **Purchase Order** column shows **Awaiting PO** until the supplier bills it.
+
+    Once the supplier creates the sale, the bill syncs back to you as a purchase order. See [Supplier Orders](/docs/erp-to-erp-integration/supplier-orders). When the stock arrives and everything matches, open the actions menu and click **Mark Completed**. There's nothing to convert or type in.
+  </Tab>
+  <Tab value="Local Supplier">
+    The reorder **stays inside your store**. When the stock and bill arrive, open the actions menu and click **Convert to Purchase** to record the purchase yourself, exactly as before linking existed.
+  </Tab>
+</Tabs>
+
+## What the Supplier Sees
+
+On the supplier's end, your reorder appears in their **Sales → Orders**. They review it and create a sale against your store, with their own payment method and billing settings, like any other sale. That sale then comes back to you as a supplier order to accept.
+
+{/* Screenshot NEEDED: supplier-side Sales → Orders view showing an incoming reorder */}
+<Figure
+  src="/images/erp-to-erp/supplier-sales-orders.png"
+  title="Sales → Orders on the supplier's end"
+  description="Your reorder appears in the supplier's Sales → Orders, ready for them to bill."
+/>
+
+<Callout type="warning">
+  Cancelling a reorder on your end doesn't bill anything, but if the supplier has already created a sale for it, that sale still arrives as a supplier order. Reject it from **Purchases → Purchase List → Supplier Orders** and let the supplier know.
+</Callout>
+
+---
+
+## FAQs
+
+<Accordions>
+  <Accordion title="What's the difference between reordering from a platform supplier and a local supplier?">
+    For a **platform supplier**, the reorder travels to their store automatically. You just **Mark Completed** once the stock arrives, and the purchase order syncs back. For a **local supplier**, the reorder stays in your store and you **Convert to Purchase** yourself, as before.
+  </Accordion>
+  <Accordion title="What does Awaiting PO mean on my reorder?">
+    The supplier hasn't billed your reorder yet. Once they create the sale, the Purchase Order column shows the linked PO number and its status, e.g. **PO #2026/273 (Accepted)**.
+  </Accordion>
+  <Accordion title="Which reorder strategy should I use?">
+    **Min Level** for staples that must never run out, **Sales Based** for items that move with demand, **Zero Negative** to catch anything that hits zero, and **Shortage Based** to turn your recorded shortages into orders. You can mix strategies. Each reorder shows its strategy under its number.
+  </Accordion>
+  <Accordion title="Can I cancel a reorder after sending it?">
+    Yes, from the row's actions menu. But if the supplier has already billed it, that bill still arrives as a supplier order. Reject it from **Purchases → Purchase List → Supplier Orders** and let them know.
+  </Accordion>
+</Accordions>
+
+---
+
+## Next Steps
+
+<Cards cols={2}>
+  <Card
+    title="Supplier Orders"
+    description="Accept or reject the bills your linked supplier sends you."
+    href="/docs/erp-to-erp-integration/supplier-orders"
+    icon="ClipboardList"
+  />
+  <Card
+    title="Shortages"
+    description="Record unavailable drugs and turn them into reorders."
+    href="/docs/erp-to-erp-integration/shortages"
+    icon="PackageSearch"
+  />
+  <Card
+    title="Sync and Adjustments"
+    description="Review updates to linked sales, returns, and credit or debit notes."
+    href="/docs/erp-to-erp-integration/sync-and-adjustments"
+    icon="RefreshCw"
+  />
+</Cards>

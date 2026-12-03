@@ -1,0 +1,11 @@
+{
+  "title": "ERP to ERP Integration",
+  "pages": [
+    "index",
+    "link-a-supplier",
+    "supplier-orders",
+    "reorder-management",
+    "shortages",
+    "sync-and-adjustments"
+  ]
+}

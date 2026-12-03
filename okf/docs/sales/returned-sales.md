@@ -1,13 +1,18 @@
 ---
 type: Guide
 title: Returned
-description: View all returned sales and process returns directly from the Sales List.
-timestamp: "2026-08-27T10:54:01+05:30"
+description: View and manage every returned sale, process refunds, and handle returns on linked platform sales through the ERP to ERP sync flow.
+tags:
+  - sales
+  - returns
+  - refunds
+  - erp-to-erp
+timestamp: "2026-12-02T13:05:00+05:30"
 resource: /docs/sales/returned-sales
 status: current
 audience: User (Pharmacist/Cashier)
 owner: ""
-icon: CornerUpLeft
+icon: RotateCcw
 ---
 
 # Returned
@@ -16,43 +21,43 @@ The **Returned** page shows a complete record of every sale that has been return
 
 Navigate here from the sidebar: **Sales → Returned**.
 
-![Returned Sales](https://waibusiness.s3.ap-south-1.amazonaws.com/media/1783674201991-896236346-returned-sidebar.png)
-*Caption: Navigate to returned sales from sidebar.*
+![Sales → Returned](https://pub-edab995818924e31a696b8a8c0fd961b.r2.dev/mediflux-docs/2026/12/74c1eff7-aa13-4657-8cb8-86463efedc3a-returned-sales.png)
+*Caption: List of returned sales with invoice numbers, customer names, and the purple Returned badge.*
 
 ---
 
-## How To Return A Sale
-You can initiate a return directly from the **Sales List** without navigating away. Click the **three-dot menu (⋮)** on any sale row and select **Return Sale**.
+## How to Return a Sale
 
-A confirmation dialog appears showing:
+You can initiate a return directly from the **Sales List** without navigating away.
 
-- The customer name and sale number
-- Current outstanding balance for this sale
-- A warning that **this action cannot be undone**. All drugs in the sale will be returned to inventory
+1. **Open the return action**
 
-You'll also need to confirm whether a refund was initiated:
+   In **Sales → Sales List**, click the **three-dot menu (⋮)** on the sale row and select **Return Sale**.
 
-| Field | Description |
-| --- | --- |
-| **Refund Initiated?** | Select **Yes** if you are refunding money to the customer, or **No** if no refund is being given |
-| **Refund Amount (₹)** | The amount being refunded to the customer |
-| **Receipt Number** | Optional receipt or reference number for this return |
+2. **Review the confirmation dialog**
 
-Click **Return Sale** to confirm, or **Cancel** to go back.
+   The dialog shows the customer name, sale number, and the current outstanding balance for the sale, along with a warning that the action cannot be undone.
 
-Once confirmed, a **"Sale returned successfully!"** message appears and the returned sale is recorded in the Returned page. All drugs from the sale are automatically added back to your inventory.
+3. **Confirm the refund details**
 
-![Return Sale confirmation dialog](https://waibusiness.s3.ap-south-1.amazonaws.com/media/1783674321947-610601324-return-dialog.png)
-*Caption: Customer name, sale number, outstanding balance, and refund details.*
+   | Field | Description |
+   | --- | --- |
+   | **Refund Initiated?** | Select **Yes** if you are refunding money to the customer, or **No** if no refund is being given |
+   | **Refund Amount (₹)** | The amount being refunded to the customer |
+   | **Receipt Number** | Optional receipt or reference number for this return |
 
-![Sale returned successfully](https://waibusiness.s3.ap-south-1.amazonaws.com/media/1783674383467-370234699-returned-sale-selected.png)
-*Caption: Toast message confirming the return has been processed.*
+4. **Complete the return**
 
-> **[Note]** Returning a sale cannot be undone. All drugs in the sale are returned to inventory immediately. Make sure the details are correct before confirming.
+   Click **Return Sale** to confirm, or **Cancel** to go back. A **"Sale returned successfully!"** message appears, the return is recorded on this page, and all drugs from the sale are added back to your inventory automatically.
+
+> **[Warning]:** **Returning a sale cannot be undone.** All drugs in the sale are returned to inventory immediately. Make sure the details are correct before confirming.
 
 ---
 
 ## Viewing Returned Sales
+
+Use the search bar at the top to search the list, and the **Found X** count above it shows how many returns are recorded.
+
 Each return is displayed as a card showing:
 
 | Detail | Description |
@@ -64,11 +69,10 @@ Each return is displayed as a card showing:
 | **Date and time** | When the return was processed |
 | **Items count** | Number of items in the return |
 
-The page shows a **Found X** count above the list indicating how many returns are recorded.
-
 ---
 
-## Expanding A Return
+## Expanding a Return
+
 Click the **chevron (▾)** on the right of any return card to expand it and see the full line item breakdown:
 
 | Column | Description |
@@ -85,19 +89,73 @@ Click the **chevron (▾)** on the right of any return card to expand it and see
 
 The **Grand Total** is shown at the bottom right of the expanded row.
 
-> **[IMAGE PENDING]** Expanded return card showing sample line item breakdown with HSN, batch, expiry, MRP, discount, and Grand Total. Source this image or expand this section with the specific data.
+![Expanded return breakdown](https://pub-edab995818924e31a696b8a8c0fd961b.r2.dev/mediflux-docs/2026/12/95c9dfb3-0b74-42f7-a7fa-1eec04228175-pindown.png)
+*Caption: The line item breakdown of a returned sale, with the Grand Total at the bottom right.*
 
 ---
 
-## Row Action, Print
+## Row Action: Print
+
 Clicking the **three-dot menu (⋮)** on any return card gives you one action:
 
-- **Print:** print the return record
+* **Print:** print the return record
+
+![Print a return record](https://pub-edab995818924e31a696b8a8c0fd961b.r2.dev/mediflux-docs/2026/12/503ed749-c396-4fd5-9181-0a10557df4fb-print.png)
+*Caption: The row menu on a return card with the Print action.*
 
 ---
-## Common Follow Ups
 
-  * [Drug List](/docs/inventory/drug-list) - Verify returned stock was added back to inventory.
-  * [Customer Ledger](/docs/customers/customer-ledger) - Check if the refund affected the customer's outstanding balance.
-  * [Add Credit Note](/docs/sales/add-credit-note) - Formalize the return with a proper credit note for records.
-  * [Sales List](/docs/sales/sale-list) - View the original sale and check its return status.
+## Returns on Linked (Platform) Sales
+
+If the sale was made to a **linked customer store** through the ERP to ERP integration, returns work a little differently. Because both sides keep their records in sync, returns on linked sales follow the sync flow instead of manual adjustments.
+
+> **[Warning]:** **Adjusted returns and direct return amounts are not allowed on linked sales.** Any correction must go through the return and sync flow so that both stores end up with matching records.
+
+The round trip works like this:
+
+1. **You create the return**
+
+   As the supplier, return the linked sale from the **Sales List** as usual. The return is recorded here on the **Returned** page.
+
+2. **The customer syncs the update**
+
+   On the customer's side, the change appears as a sync update. When they run **Sync**, the return is flagged as a **Return Adjustment** in the sync summary.
+
+3. **The return converts to a Supplier Credit Note**
+
+   Once synced, the return adjustment becomes a **Supplier Credit Note** in the customer's **Drugs → Billing Notes → Credit Notes**, keeping both ledgers aligned without any manual entry.
+
+For the full walkthrough, including Extra in Purchase, Total Variance, Tax Variance, and Debit Notes, see [Sync and Adjustments](/docs/erp-to-erp-integration/sync-and-adjustments).
+
+---
+
+## FAQs
+
+### Can I undo a return?
+
+No. Returning a sale is permanent. The drugs go back into inventory immediately, so double-check the sale number, customer, and refund details in the confirmation dialog before clicking **Return Sale**.
+
+### What happens to inventory when I return a sale?
+
+Every drug in the sale is added back to your stock automatically. You can verify the quantities in **Drugs → Drug List** after the return completes.
+
+### Why can I not adjust the return amount on a sale to a linked customer?
+
+Linked sales are mirrored on the customer store's system. Changing the return amount directly on your side would break that mirror, so MediFlux routes all corrections through the sync flow instead. The customer reviews the change as a **Return Adjustment**, and it settles as a Supplier Credit Note in their records. See [Sync and Adjustments](/docs/erp-to-erp-integration/sync-and-adjustments).
+
+### What is the difference between a return and a credit note?
+
+A **return** reverses the sale and puts the drugs back in stock. A **credit note** is the financial document that formalizes the credit against the customer or supplier ledger. For linked platform sales, the synced return automatically generates the credit note on the customer's side. For regular sales, you can issue one from **Sales → Add Credit Note**.
+
+### Where do I see returns made by my customers to their linked supplier?
+
+If you are the *customer* store returning items against a supplier purchase, the return flows through the sync and appears as a **Debit Note** for the supplier to accept. See [Sync and Adjustments](/docs/erp-to-erp-integration/sync-and-adjustments) for both sides of that flow.
+
+---
+
+## Related
+
+* [Sync and Adjustments](/docs/erp-to-erp-integration/sync-and-adjustments) - See how returns on linked sales sync and settle as credit notes between stores.
+* [Add Credit Note](/docs/sales/add-credit-note) - Issue a credit note against a regular sale to formalize a return for records.
+* [Drug List](/docs/inventory/drug-list) - Verify that returned stock was added back to your inventory.
+* [Sales List](/docs/sales/sale-list) - View the original sale and check its return status.

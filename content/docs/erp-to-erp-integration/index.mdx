@@ -1,0 +1,225 @@
+---
+title: ERP to ERP Integration
+description: Link your store with suppliers who also use MediFlux. Sales bills and purchase orders sync automatically between both stores through ERP to ERP integration, with no manual entry or scanning.
+icon: Link2
+---
+
+**ERP to ERP Integration** lets two MediFlux stores work as one connected supply chain. When you link your store with a supplier who also uses MediFlux, the bills they create for you appear directly in your Purchases, and the orders you raise appear directly in their Sales. One transaction, two ledgers, no manual entry, no scanning.
+
+**Supplier linking** is the starting point: you find a supplier on the platform, send a link request, and once they accept, every transaction between your stores stays in sync automatically: bills, updates, returns, and credit notes.
+
+<YouTube id="nbOUH_9a5x0" title="ERP to ERP Integration walkthrough" />
+
+<Callout type="info">
+  **New to linking?** Start with [Link a Supplier](/docs/erp-to-erp-integration/link-a-supplier). It takes under a minute, and the supplier just has to accept your request.
+</Callout>
+
+---
+
+## What Linking Does
+
+Once a supplier is linked, everyday transactions flow between both stores automatically:
+
+| When the supplier… | What happens on your end |
+| --- | --- |
+| Creates a sale against your store | You receive it as a **Supplier Order** in Purchases → Purchase List, ready to **Accept** or **Reject** |
+| You accept the order | A **Purchase** is created automatically, with payment details recorded |
+| Updates the sale (adds, edits, or deletes an item) | Your purchase shows a **Sync** flag, and you review the exact differences before applying them |
+| Processes a return or credit note | The matching **Supplier Credit Note** is created on your end when you sync |
+
+{/* Screenshot: Supplier Orders tab showing an incoming order from a linked supplier. Annotate with a red box around the Supplier Orders tab, like other pages */}
+<Figure
+  src="https://pub-edab995818924e31a696b8a8c0fd961b.r2.dev/mediflux-docs/2026/12/7f44fea8-1067-4e79-8ecc-f0a5075b93fc-supplier-order.png"
+  title="Supplier Orders in Purchases"
+  description="Bills from linked suppliers arrive under Purchases → Purchase List → Supplier Orders, ready to accept."
+/>
+
+And in the other direction:
+
+| When you… | What happens on the supplier's end |
+| --- | --- |
+| Create a reorder for a linked supplier | The order appears in their **Sales → Orders** |
+| Return a purchase | A **Customer Credit Note** is created on their end when they sync |
+| Create a debit note | It shows up in their **Customer Debit Notes** to accept or reject |
+
+{/* Screenshot: Sales → Orders page on the supplier's side (image(34): Platform Orders toggle, status chips, reorder rows). Annotate with a red box around the Orders sidebar item, like other pages */}
+<Figure
+  src="https://pub-edab995818924e31a696b8a8c0fd961b.r2.dev/mediflux-docs/2026/12/4022280f-3c0e-4d42-9a4f-7ae6ca0cfdfe-sales-order.png"
+  title="Orders in the Supplier's Sales"
+  description="Your reorders arrive in the supplier's Sales → Orders under Platform Orders, with live fulfilment status."
+/>
+
+---
+
+## How It Works
+
+From linking to a fully synced purchase in four steps:
+
+<Steps>
+  <Step title="Find and link your supplier">
+    Suppliers already on MediFlux show an **Available on Platform** badge in your Supplier List. Add or search the supplier, click **Link Supplier**, and confirm. No new supplier profile is created.
+  </Step>
+  <Step title="The supplier accepts your request">
+    Your request appears in the supplier's **Customers → Pending Stores**, where they **Accept** or **Reject** it. Syncing begins the moment they accept, and the badge on your end changes to **Linked Supplier**.
+  </Step>
+  <Step title="Transact as usual">
+    The supplier bills you like any other customer, with their own payment methods and settings. You reorder from them like any other supplier. Everything else happens on its own.
+  </Step>
+  <Step title="Accept, review, sync">
+    Their bills arrive as Supplier Orders you accept in one click. If either side changes a transaction later, the other side reviews the differences and syncs, so nothing changes silently.
+  </Step>
+</Steps>
+
+{/* Screenshot: Add New Supplier dialog showing Platform Suppliers Found matches with the Link Supplier button. Annotate with a red box around the matches, like other pages */}
+<Figure
+  src="https://pub-edab995818924e31a696b8a8c0fd961b.r2.dev/mediflux-docs/2026/12/514be508-54ef-4c51-9c73-09dbff983117-linksupplier-batch.png"
+  title="Linking a Supplier"
+  description="Matching platform suppliers appear right inside the Add New Supplier dialog, with a Link Supplier button on each match."
+/>
+
+---
+
+## Platform Suppliers vs Local Suppliers
+
+Linking changes how reorders work for that supplier. Both supplier types live in the same Supplier List, but the reorder journey is different. Pick a supplier type to see its journey:
+
+<Tabs items={["Platform Suppliers (Linked)", "Local Suppliers"]}>
+  <Tab value="Platform Suppliers (Linked)">
+    <Steps>
+      <Step title="Create and send the reorder">
+        Build the reorder as usual in **Purchases → Reorder Management**. The moment you save it, it travels to the supplier's **Sales → Orders** automatically.
+      </Step>
+      <Step title="The supplier fulfills it">
+        The supplier reviews your order and sends the quantities they have. You can watch the status move from **Pending** to **Partial** to **Completed** without a single phone call.
+      </Step>
+      <Step title="Mark Completed when stock arrives">
+        Once the order is fulfilled, simply **Mark Completed**. The purchase order syncs back to you with the supplier's items, batches, rates, and taxes. No manual entry, no scanning.
+      </Step>
+      <Step title="Returns and adjustments stay in sync">
+        Any return or correction flows through the sync review on both sides, so the two ledgers always match. See [Sync and Adjustments](/docs/erp-to-erp-integration/sync-and-adjustments).
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab value="Local Suppliers">
+    <Steps>
+      <Step title="Create the reorder">
+        Build the reorder the same way in **Purchases → Reorder Management**. It stays inside your store; nothing is sent anywhere.
+      </Step>
+      <Step title="Review it when you are ready">
+        Use the reorder as your working list while you follow up with the supplier by phone or in person, exactly as before.
+      </Step>
+      <Step title="Convert to Purchase on receiving">
+        When the stock arrives, **Convert to Purchase** turns the reorder into a purchase bill in one click. You verify quantities and rates yourself.
+      </Step>
+      <Step title="Returns are handled manually">
+        Returns, shortages, and rate disputes are settled directly with the supplier and recorded on your side only.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+You can filter your Supplier List by **Platform Suppliers** and **Local Suppliers**, and badges on each row (**Available on Platform**, **Request Pending**, **Linked Supplier**) always show where a supplier stands. Switching modes is just as easy: **Make Local** unlinks a supplier at any time, and **Make Platform** links a local supplier once they join MediFlux.
+
+{/* Screenshot: Supplier List filtered by Platform Suppliers, showing the badges (Available on Platform / Request Pending / Linked Supplier) on rows. Annotate with a red box around the filter chips, like other pages */}
+<Figure
+  src="https://pub-edab995818924e31a696b8a8c0fd961b.r2.dev/mediflux-docs/2026/12/6d9e0173-21f0-49fa-b199-127b3ecb5f61-supplier-list.png"
+  title="Platform and Local Suppliers in One List"
+  description="Filter chips and status badges make it easy to see which suppliers are linked, pending, or local."
+/>
+
+---
+
+## Before You Begin
+
+Linking is simple, but a few things are worth knowing up front:
+
+<Cards cols={3}>
+  <Card
+    title="They Need a MediFlux Store"
+    description="The supplier must have their own MediFlux store. Suppliers already on the platform show an Available on Platform badge in your Supplier List."
+    icon="BadgeCheck"
+  />
+  <Card
+    title="Linking Sends a Request"
+    description="Nothing syncs until the supplier accepts. They see your request under Customers → Pending Stores, where they can Accept or Reject it."
+    icon="Send"
+  />
+  <Card
+    title="No Duplicate Profile"
+    description="Your existing supplier record is connected to their platform profile. Your purchase history and ledger stay exactly as they were."
+    icon="FolderSync"
+  />
+</Cards>
+
+{/* Screenshot: Customers → Pending Stores on the supplier's side with the incoming request and Accept / Reject buttons. Annotate with a red box around the request row, like other pages */}
+<Figure
+  src="https://pub-edab995818924e31a696b8a8c0fd961b.r2.dev/mediflux-docs/2026/12/3a6edc80-894e-4171-922f-bfec226cf88e-store-request.png"
+  title="Pending Stores"
+  description="What the supplier sees: your link request waiting in Customers → Pending Stores."
+/>
+
+<Callout type="warning" title="Returns work differently for linked sales">
+  Sales made to linked customers can't have adjusted returns or a direct return amount. Returns on linked transactions are handled through return documents and credit notes that sync between both stores.
+</Callout>
+
+---
+
+## FAQs
+
+<Accordions>
+  <Accordion title="My supplier doesn't show the Available on Platform badge. Can I still link them?">
+    No, linking requires the supplier to have their own MediFlux store. If they aren't on the platform yet, they can sign up, and the badge will appear on your Supplier List once their store is live.
+  </Accordion>
+  <Accordion title="Does linking create a duplicate supplier in my list?">
+    No. Linking connects your *existing* supplier record to their platform profile. The confirmation dialog says it plainly: no new supplier will be created. Your purchase history and ledger stay exactly as they were.
+  </Accordion>
+  <Accordion title="Where does my link request go, and what if the supplier ignores it?">
+    It lands in the supplier's **Customers → Pending Stores**, with a count badge so it's hard to miss. Until they click **Accept Request**, nothing syncs. If it sits pending, give them a call.
+  </Accordion>
+  <Accordion title="Do I still need to enter or scan the supplier's bill?">
+    No. Once you accept a Supplier Order, the Purchase is created automatically with the supplier's items, batches, rates, and taxes. That's the whole point: no manual entry, no scanning.
+  </Accordion>
+  <Accordion title="What if the supplier changes the bill after I've accepted it?">
+    Nothing changes on your end silently. The order shows a **Sync** action, and you review every difference (items, totals, taxes) before confirming. See [Sync and Adjustments](/docs/erp-to-erp-integration/sync-and-adjustments).
+  </Accordion>
+  <Accordion title="Can I unlink a supplier later?">
+    Yes. Open the supplier's row actions in Supplier List and click **Make Local**. They stay in your list as a local supplier, but transactions stop syncing, so settle any pending syncs first.
+  </Accordion>
+</Accordions>
+
+---
+
+## In This Section
+
+<Cards cols={2}>
+  <Card
+    title="Link a Supplier"
+    description="Find a supplier on the MediFlux platform and send a link request."
+    href="/docs/erp-to-erp-integration/link-a-supplier"
+    icon="Link2"
+  />
+  <Card
+    title="Supplier Orders"
+    description="Review supplier sales, accept or reject them, and keep purchases in sync."
+    href="/docs/erp-to-erp-integration/supplier-orders"
+    icon="ClipboardList"
+  />
+  <Card
+    title="Reorder Management"
+    description="Create, track, and manage reorders for linked suppliers."
+    href="/docs/erp-to-erp-integration/reorder-management"
+    icon="ListOrdered"
+  />
+  <Card
+    title="Shortages"
+    description="Use shortage items to prepare a reorder for a linked supplier."
+    href="/docs/erp-to-erp-integration/shortages"
+    icon="PackageSearch"
+  />
+  <Card
+    title="Sync and Adjustments"
+    description="Review updates to linked sales, returns, and credit or debit notes."
+    href="/docs/erp-to-erp-integration/sync-and-adjustments"
+    icon="RefreshCw"
+  />
+</Cards>

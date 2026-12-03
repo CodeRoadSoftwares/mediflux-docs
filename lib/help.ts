@@ -52,14 +52,23 @@ export function getHelpBreadcrumbs(
   options?: { includeCurrent?: boolean }
 ) {
   const items: { name: string; url?: string }[] = [];
+  const sectionUrl: Record<string, string> = {
+    inventory: "/help?topic=inventory-expiry",
+    purchases: "/help?topic=purchases-suppliers",
+    ledgers: "/help",
+  };
   let currentPath = "/help";
 
   for (let i = 0; i < slugParts.length; i++) {
     currentPath += `/${slugParts[i]}`;
+    const sectionSlug = i === 0 ? slugParts[i] : undefined;
     const page = helpSource.getPage(slugParts.slice(0, i + 1));
     items.push({
-      name: page?.data.title || formatSlug(slugParts[i]),
-      url: currentPath,
+      name:
+        sectionSlug === "ledgers"
+          ? "All questions"
+          : page?.data.title || formatSlug(slugParts[i]),
+      url: sectionSlug ? sectionUrl[sectionSlug] || currentPath : currentPath,
     });
   }
 

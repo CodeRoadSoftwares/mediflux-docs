@@ -2,7 +2,11 @@
 type: Reference
 title: Purchase List
 description: View, search, filter, and manage all your recorded purchases in one place.
-timestamp: "2026-08-27T10:54:01+05:30"
+tags:
+  - purchases
+  - purchase-list
+  - invoices
+timestamp: "2026-12-02T13:05:00+05:30"
 resource: /docs/purchases/purchase-list
 status: current
 audience: User (Pharmacist)
@@ -17,6 +21,7 @@ The **Purchase List** is your complete record of every purchase made in your pha
 ---
 
 ## Searching Purchases
+
 The search bar at the top lets you search across **suppliers, drugs, and challan/invoice numbers**. Just start typing and the list filters instantly.
 
 To the left of the search bar is an **All** dropdown, which lets you narrow the search scope to a specific field:
@@ -35,6 +40,7 @@ To the left of the search bar is an **All** dropdown, which lets you narrow the 
 ---
 
 ## The Purchase Table
+
 The main table lists all your purchases with the following columns:
 
 | Column | Description |
@@ -59,6 +65,7 @@ Some purchases carry a status tag next to the purchase number:
 ---
 
 ## Expanding A Purchase Row
+
 Click the **chevron (˅)** on the left of any purchase row to expand it and see the full line item breakdown:
 
 | Column | Description |
@@ -81,6 +88,7 @@ The **Grand Total** is shown at the bottom right of the expanded row.
 ---
 
 ## Row Actions
+
 Clicking the **three-dot menu (⋮)** on any purchase row opens a quick-actions menu with three options:
 
 | Option | What it does |
@@ -89,7 +97,7 @@ Clicking the **three-dot menu (⋮)** on any purchase row opens a quick-actions 
 | **View Invoice** | Opens the invoice for this purchase |
 | **Update** | Edit this purchase entry |
 
-Note: Clicking any purchase row, or selecting **View Details** from its actions menu, opens the full **Purchase Details** page, with a complete breakdown of the summary, line items, and invoice. See [Purchase Details](/docs/purchases/purchase-details) for more.
+> **[Note]:** Clicking any purchase row, or selecting **View Details** from its actions menu, opens the full **Purchase Details** page, with a complete breakdown of the summary, line items, and invoice. See [Purchase Details](/docs/purchases/purchase-details) for more.
 
 ![Row Actions](https://pub-edab995818924e31a696b8a8c0fd961b.r2.dev/mediflux-docs/2026/07/0cf2315a-e3dd-4588-82cc-9a28613463e3-actions.png)
 *Caption: Quick actions menu for viewing details, viewing invoice, or updating a purchase.*
@@ -97,6 +105,7 @@ Note: Clicking any purchase row, or selecting **View Details** from its actions 
 ---
 
 ## Filters Panel
+
 Click the **Filter** button at the top-right to open the **Purchases Filters** panel:
 
 | Filter | Options |
@@ -113,15 +122,13 @@ Click **Apply** to apply the selected filters, or **Clear** to reset them.
 ---
 
 ## Adding A Purchase From Anywhere
+
 You don't have to navigate to the Purchases section to add a purchase. Click the **`+` button** in the top-right corner of any screen and select **Add Purchase** to start a new purchase bill from anywhere in MediFlux.
 
 ---
 
-## Keep Track Of Stock
-Reviewed your purchases? Here's what to do next.
+## Related
 
-
-  * [Add Purchase](/docs/purchases/add-purchase) - Record a new purchase bill when fresh stock arrives.
-  * [Drug List](/docs/inventory/drug-list) - Check how your inventory looks after recent purchases.
-  * [Supplier Ledger](/docs/supplier/supplier-ledger) - See what you still owe suppliers for unpaid purchases.
-  * [Purchase Orders](/docs/purchases/purchase-orders) - Raise orders for stock you haven't received yet.
+* [Add Purchase](/docs/purchases/add-purchase) - Record a new purchase bill when fresh stock arrives.
+* [Drug List](/docs/inventory/drug-list) - Check how your inventory looks after recent purchases.
+* [Supplier Ledger](/docs/supplier/supplier-ledger) - See what you still owe suppliers for unpaid purchases.
