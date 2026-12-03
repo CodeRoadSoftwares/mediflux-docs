@@ -1,6 +1,6 @@
 ---
 title: Sales
-description: Manage all your pharmacy sales, credit notes, returns, reorders and drafts, all from one place.
+description: Manage all your pharmacy sales, credit notes, orders, returns, and drafts from one place.
 icon: ShoppingCart
 ---
 
@@ -13,29 +13,24 @@ The **Sales** section is where every sale your pharmacy makes is recorded and ma
 - **Handle different sale types:** retail, wholesale, stock issue, challan, and estimates
 - **Manage prescription-based sales:** Rx, NRx, H1
 - **Issue credit notes:** for billing corrections
+- **Review incoming orders:** from shared catalogs and linked stores
 - **Track and process returned items**
-- **Manage reorders and draft bills**
+- **Manage order requests and draft bills**
 - **Export your sales list:** as PDF or Excel
 
 ---
 
 ## Navigating The Sales Section
-The **Sales** section in the left sidebar expands into six pages:
+The **Sales** section in the left sidebar expands into six main pages:
 
 | Page | What it's for |
 | --- | --- |
 | **Sales List** | View, search, and manage all your recorded sales |
+| **Orders** | Review incoming orders and accept or reject requests |
 | **Add Sale** | Create a new sale bill |
 | **Add Credit Note** | Issue a credit note against an existing sale |
 | **Returned** | View and manage items returned by customers |
-| **Reorders** | Manage reorder requests |
 | **Drafts** | Access saved draft bills that haven't been finalised yet |
-
-<Figure
-  src="https://waibusiness.s3.ap-south-1.amazonaws.com/media/1783593916573-458990938-sales-sidebar.png"
-  title="Sales sidebar navigation"
-  description="Sidebar showing Sales List, Add Sale, Add Credit Note, Returned, Reorders, and Drafts."
-/>
 
 ---
 
@@ -104,6 +99,13 @@ The **Sales List** is your complete sales record. View all your recorded sales a
 
 ---
 
+## Orders
+The **Orders** page is where you review incoming orders placed through your shared catalog or sent by a linked store. Check the requesting store's details, order priority, products, and quantities before deciding whether to accept or reject the request.
+
+Orders placed through a shared catalog appear in **Sales → Orders** after the recipient submits the order. For linked-store orders, the supplier reviews the request and creates a sale against the requesting store when it is fulfilled. See [Catalog Share](/docs/inventory/catalog-share) for how recipients place catalog orders, and [ERP to ERP Integration](/docs/erp-to-erp-integration) for linked-store workflows.
+
+---
+
 ## Add Sale
 The **Add Sale** page is where you create new sale bills. Select the sale type (retail, wholesale, stock issue, challan, or estimate), add customer details, scan or search for drugs, apply discounts, and choose the payment method. The bill auto-calculates taxes, totals, and change due. Once finalised, inventory is updated automatically and the sale appears in the customer's ledger.
 
@@ -137,17 +139,6 @@ The **Returned** page tracks all items returned by customers. View return detail
 
 ---
 
-## Reorders
-The **Reorders** page helps you manage reorder requests from customers or linked stores. View pending reorders, check drug availability, convert reorders into sales, or send purchase orders to suppliers for out-of-stock items. Track reorder status from request to fulfilment.
-
-<Figure
-  src="https://waibusiness.s3.ap-south-1.amazonaws.com/media/1783594924791-173963958-re-order-overview.png"
-  title="Reorders"
-  description="Manage customer reorder requests and convert them into sales or purchase orders."
-/>
-
----
-
 ## Drafts
 The **Drafts** page holds all saved but unfinalised sale bills. Access draft estimates, incomplete sales, or bills saved for later. Edit draft details, add or remove drugs, and finalise them into proper sales when ready. Drafts are perfect for creating estimates or handling interrupted billing sessions.
 
@@ -160,6 +151,12 @@ The **Drafts** page holds all saved but unfinalised sale bills. Access draft est
 ---
 ## Start Selling
 <Cards cols={2}>
+  <Card
+    title="Orders"
+    description="Review incoming orders and decide whether to accept or reject them."
+    href="/docs/sales/orders"
+    icon="ClipboardList"
+  />
   <Card
     title="Sales List"
     description="Review all recorded sales and check payment status."

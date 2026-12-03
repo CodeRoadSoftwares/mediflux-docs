@@ -1,5 +1,16 @@
 # Update log
 
+## 2026-12-02
+
+- **New Section**: Added `okf/docs/erp-to-erp-integration/` (`index.md`, `overview.md`, `link-a-supplier.md`, `supplier-orders.md`, `reorder-management.md`, `shortages.md`, `sync-and-adjustments.md`) and linked it in `okf/index.md` and `okf/docs/index.md`.
+- **Purchases Update**: Added `okf/docs/purchases/reorder-management.md` and `okf/docs/purchases/shortages.md`; updated `overview.md`, `purchase-list.md`, and `index.md`; removed deprecated `purchase-orders.md` and `restocks.md`.
+- **Sales Update**: Added `okf/docs/sales/orders.md`; updated `overview.md`, `returned-sales.md`, and `index.md`; removed deprecated `re-orders.md`.
+- **Supplier Update**: Synchronized `okf/docs/supplier/add-supplier.md` and `okf/docs/supplier/index.md` with platform supplier linking, Make Platform/Make Local, and bulk linking workflows.
+
+## 2026-11-25
+
+- **New Concept**: Added `okf/docs/introduction/data-migration.md` and linked it in `okf/docs/introduction/index.md`.
+
 ## 2026-11-01
 
 - **Creation**: Migrated 105 concepts from content/ (MDX → OKF .md).
