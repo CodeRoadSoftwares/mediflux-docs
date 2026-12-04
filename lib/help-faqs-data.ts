@@ -302,7 +302,7 @@ export const FAQ_RECORDS: FaqRecord[] = [
     categoryId: "account-users",
     categoryName: "Account & Users",
     tags: ["account", "login", "password", "profile", "reset password", "change password", "security", "store"],
-    fullGuideHref: "/docs/introduction/getting-started",
+    fullGuideHref: "/help/account/reset-password",
     fullGuideTitle: "Account Security Guide",
     lead: "Update the password for the main account from Profile, or change passwords for other users from User Management.",
     steps: [
@@ -327,7 +327,7 @@ export const FAQ_RECORDS: FaqRecord[] = [
     categoryId: "account-users",
     categoryName: "Account & Users",
     tags: ["account", "login", "troubleshooting", "cannot login", "wrong password", "otp", "login issue", "password"],
-    fullGuideHref: "/docs/introduction/getting-started",
+    fullGuideHref: "/help/account/login-troubleshoot",
     fullGuideTitle: "Login & Access Guide",
     lead: "If you cannot log in to MediFlux, first check that the Email and Password you entered are correct.",
     steps: [
@@ -356,7 +356,7 @@ export const FAQ_RECORDS: FaqRecord[] = [
     categoryId: "account-users",
     categoryName: "Account & Users",
     tags: ["account", "store", "settings", "store details", "address", "phone", "gstin", "dl number", "profile"],
-    fullGuideHref: "/docs/settings",
+    fullGuideHref: "/docs/settings/account-info",
     fullGuideTitle: "Store Settings Guide",
     lead: "Go to Settings → Account to view and update your store details.",
     steps: [

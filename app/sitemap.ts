@@ -124,7 +124,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseOrigin = getCanonicalOrigin();
 
   const rawCandidates: string[] = [
-    "/",
     "/help",
     ...collectFromPages(source.getPages()),
     ...collectFromPageTree(source.pageTree.children),

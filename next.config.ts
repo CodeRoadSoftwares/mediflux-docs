@@ -20,6 +20,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
 
+      // Send the docs homepage to the preferred introduction URL.
+      {
+        source: "/",
+        destination: "/docs/introduction",
+        permanent: true,
+      },
+
       // Renamed sections.
       {
         source: "/docs/clinic/:path*",
@@ -279,10 +286,7 @@ const nextConfig: NextConfig = {
 
   async rewrites() {
     return [
-      {
-        source: "/",
-        destination: "/docs/introduction",
-      },
+      // Preserve Markdown endpoints for AI and programmatic consumers.
       {
         source: "/docs/:path*.md",
         destination: "/llms.mdx/docs/:path*",
